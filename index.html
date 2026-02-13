@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baccha ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffe6eb,#fff5f7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:auto;
+    scroll-behavior:smooth;
+}
+
+/* Tap Screen */
+#startScreen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#ff4d6d;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    cursor:pointer;
+    text-align:center;
+    z-index:10;
+}
+
+#startScreen h1{
+    font-size:22px;
+}
+
+/* Card */
+.card{
+    display:none;
+    background:white;
+    padding:30px 25px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    max-width:420px;
+    width:90%;
+    text-align:center;
+    animation:fadeIn 1.2s ease;
+    margin:40px 0;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.sticker{
+    width:110px;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#ff4d6d;
+}
+
+p{
+    font-size:14px;
+    line-height:1.8;
+    color:#555;
+    text-align:left;
+    margin-bottom:12px;
+}
+
+button{
+    padding:12px 28px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.yes-btn{
+    background:#ff4d6d;
+    color:white;
+    margin-right:10px;
+}
+
+.no-btn{
+    background:#eee;
+    color:#999;
+    position:absolute;
+}
+
+.btn-wrap{
+    margin-top:20px;
+    position:relative;
+    height:50px;
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:#ff4d6d;
+    font-size:18px;
+    animation:float 8s linear forwards;
+    opacity:0.7;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);opacity:0;}
+    20%{opacity:0.8;}
+    100%{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen" onclick="startLove()">
+    <h1>Tap kar na Baccha ❤️</h1>
+    <p>Gusse me mat dekhna… dil se dekhna</p>
+</div>
+
+<div class="card" id="mainCard">
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" class="sticker">
+
+    <h2>Baccha... ek baar sun le na 🥺🥺</h2>
+
+    <p>
+    Tu bol rahi thi main pyar se baat nahi kar raha tha…
+    us time main bas ye prove karne me laga tha ki main sahi hoon.
+    Par mujhe samajhna chahiye tha ki tujhe accha nai lag raha tha tujhe bss me pyar se baat karu itna chahti thi.
+    </p>
+
+    <p>
+    5 din baat band rahi…
+    tu soch rahi thi main reh leta hoon tere bina.
+    Par sach me main reh nahi raha tha,
+    bas ego me chup tha.
+    Baat band hone se mujhe bhi hurt hota hai,
+    chid chida ho jata hoon,
+    par phir bhi message nahi kiya…
+    galti meri thi.
+    </p>
+
+    <p>
+    Main pehle bhi bola hoon dubara aisa nahi hoga…
+    aur shayad ab tujhe bharosa karna mushkil lag raha hoga.
+    Par iss baar sirf bol nahi raha,
+    samajh ke bol raha hoon.
+    </p>
+
+    <p>
+    Chahe galti kisi ki bhi ho,
+    baat band nahi hone dunga.
+    Ego side me rakh dunga.
+    Kyunki main relationship jeetne ke liye nahi,
+    tujhe rakhne ke liye hoon.
+    </p>
+
+    <p>
+    Tu future hai mera.
+    Aur future ko ignore nahi karte.
+    Hamesha tere saath rahunga baccha.please maaf krde baccha please 😞🙏
+    </p>
+
+    <div class="btn-wrap">
+        <button class="yes-btn" onclick="celebrate()">Maaf Kiya ❤️</button>
+        <button class="no-btn" id="noBtn" onmouseover="runAway()" onclick="runAway()">Nahi</button>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://pagalfree.com/musics/128-Tera%20Ban%20Jaunga%20-%20Kabir%20Singh%20128%20Kbps.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function startLove(){
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("mainCard").style.display="block";
+
+    const music = document.getElementById("bgMusic");
+    music.currentTime = 0;
+    music.play();
+}
+
+/* FULL SCREEN RUNNING BUTTON */
+function runAway(){
+    const btn = document.getElementById("noBtn");
+
+    const maxX = window.innerWidth - btn.offsetWidth;
+    const maxY = window.innerHeight - btn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    btn.style.position = "fixed";
+    btn.style.left = randomX + "px";
+    btn.style.top = randomY + "px";
+}
+
+function celebrate(){
+    document.getElementById("mainCard").innerHTML=`
+    <img src="https://media.giphy.com/media/wnsgren9NtITS/giphy.gif" style="width:120px;">
+    <h2 style="color:#ff4d6d;">I Love You Baccha ❤️😚</h2>
+    <p>Ab gussa chhod de na… please please please 😭😭  
+    maaf kiya toh chal ab pyar se msg krde roh mat maaf kiya gussa chor diya me teri hi hu or teri hi rahungi taklu...nai krti ab or gussa chal bol ab 🥺🥺.</p>
+    `;
+}
+
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},8000);
+},1500);
+</script>
+
+</body>
+  </html>
